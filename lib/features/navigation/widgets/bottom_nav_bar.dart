@@ -27,7 +27,7 @@ class BottomNavBar extends StatelessWidget {
 
   static const List<_NavItemData> _items = [
     _NavItemData(Icons.alarm_outlined, Icons.alarm_rounded, 'Alarms'),
-    _NavItemData(Icons.bar_chart_outlined, Icons.bar_chart_rounded, 'Stats'),
+    _NavItemData(Icons.bar_chart_outlined, Icons.bar_chart_rounded, 'Progress'),
     _NavItemData(
       Icons.workspace_premium_outlined,
       Icons.workspace_premium_rounded,

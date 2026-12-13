@@ -104,6 +104,98 @@ class AppTextStyles {
     height: 1.1,
   );
 
+  static final TextStyle pageTitle = _display(
+    size: 30,
+    weight: FontWeight.w700,
+    height: 1.1,
+    letterSpacing: -0.8,
+  );
+  static final TextStyle pageSubtitle = _body(
+    size: 14,
+    weight: FontWeight.w500,
+    height: 1.2,
+  );
+
+  static final TextStyle streakCardLabel = _body(
+    size: 14,
+    weight: FontWeight.w600,
+    height: 1.2,
+  );
+  static final TextStyle streakCardValue = _display(
+    size: 34,
+    weight: FontWeight.w700,
+    height: 1.1,
+    letterSpacing: -0.8,
+  );
+  static final TextStyle streakCardBestValue = _display(
+    size: 26,
+    weight: FontWeight.w700,
+    height: 1.1,
+    letterSpacing: -0.5,
+  );
+
+  static final TextStyle streakCardUnit = _display(
+    size: 22,
+    weight: FontWeight.w600,
+    height: 1.0,
+  );
+
+  static final TextStyle streakCardBest = _body(
+    size: 14,
+    weight: FontWeight.w600,
+    height: 1.2,
+  );
+
+  static final TextStyle buttonLabel = _body(
+    size: 13,
+    weight: FontWeight.w700,
+    height: 1.1,
+  );
+
+  static final TextStyle cardTitle = _display(
+    size: 18,
+    weight: FontWeight.w600,
+    height: 1.2,
+  );
+
+  static final TextStyle trendBigValue = _display(
+    size: 44,
+    weight: FontWeight.w700,
+    height: 1.0,
+    letterSpacing: -1,
+  );
+
+  static final TextStyle trendCaption = _body(
+    size: 13,
+    weight: FontWeight.w500,
+    height: 1.2,
+  );
+
+  static final TextStyle trendLine = _body(
+    size: 16,
+    weight: FontWeight.w700,
+    height: 1.2,
+  );
+
+  static final TextStyle dayLabel = _body(
+    size: 12,
+    weight: FontWeight.w500,
+    height: 1.2,
+  );
+
+  static final TextStyle statValue = _display(
+    size: 24,
+    weight: FontWeight.w700,
+    height: 1.1,
+    letterSpacing: -0.5,
+  );
+
+  static final TextStyle statLabel = _body(
+    size: 12,
+    weight: FontWeight.w500,
+    height: 1.2,
+  );
+
   // ------------------------------------------
   // MATERIAL TEXT THEME (fallback for plain Text widgets)
   // ------------------------------------------
