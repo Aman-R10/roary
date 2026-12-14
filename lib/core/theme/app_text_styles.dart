@@ -196,6 +196,32 @@ class AppTextStyles {
     height: 1.2,
   );
 
+  static final TextStyle settingsSectionTitle = _display(
+    size: 18,
+    weight: FontWeight.w600,
+    height: 1.2,
+  );
+  static final TextStyle settingsRowLabel = _body(
+    size: 15,
+    weight: FontWeight.w600,
+    height: 1.2,
+  );
+  static final TextStyle settingsRowValue = _body(
+    size: 14,
+    weight: FontWeight.w500,
+    height: 1.2,
+  );
+  static final TextStyle promoTitle = _display(
+    size: 17,
+    weight: FontWeight.w600,
+    height: 1.2,
+  );
+  static final TextStyle promoSubtitle = _body(
+    size: 13,
+    weight: FontWeight.w500,
+    height: 1.2,
+  );
+
   // ------------------------------------------
   // MATERIAL TEXT THEME (fallback for plain Text widgets)
   // ------------------------------------------

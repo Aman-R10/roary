@@ -8,10 +8,12 @@ class GlassCard extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = EdgeInsets.zero,
+    this.radius = AppRadius.card,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
+  final double radius;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +24,7 @@ class GlassCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: extra.glassCard,
-        borderRadius: BorderRadius.circular(AppRadius.card),
+        borderRadius: BorderRadius.circular(radius),
         border: Border.all(color: extra.cardBorder, width: 1.2),
         boxShadow: [
           BoxShadow(
