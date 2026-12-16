@@ -87,7 +87,7 @@ class AppColors {
   static const Color lightToggleOffTrack = Color(0xFFD9D2CA);
   static const Color lightGlassCard = Color(0xFFFFFBF0);
   static const Color lightAlarmTile = Color(0xFFFFF6E6);
-  static const Color lightNavPill = Color(0xFFFFF3DC);
+  static const Color lightNavPill = Color(0xFFFFFBF0);
   static const Color lightNavInactive = Color(0xFF8D7B6F);
   static const Color lightTextMuted = Color(0xFFB5A99E);
 

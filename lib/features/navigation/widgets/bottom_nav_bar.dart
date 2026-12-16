@@ -28,21 +28,10 @@ class BottomNavBar extends StatelessWidget {
   static const List<_NavItemData> _items = [
     _NavItemData(Icons.alarm_outlined, Icons.alarm_rounded, 'Alarms'),
     _NavItemData(Icons.bar_chart_outlined, Icons.bar_chart_rounded, 'Progress'),
-    _NavItemData(
-      Icons.workspace_premium_outlined,
-      Icons.workspace_premium_rounded,
-      'Badges',
-    ),
     _NavItemData(Icons.settings_outlined, Icons.settings_rounded, 'Settings'),
   ];
 
-  static const double _pillHeight = 64;
-  static const double _plusSize = 58;
-  static const double _plusRing = 4;
-  static const double _plusTotal = _plusSize + _plusRing * 2;
-
-  // The "+" is centered on the pill's top edge, so it rises this far above it.
-  static const double _rise = _plusTotal / 2;
+  static const double _height = 64;
 
   @override
   Widget build(BuildContext context) {
@@ -58,75 +47,49 @@ class BottomNavBar extends StatelessWidget {
           AppSpacing.lg,
           AppSpacing.sm,
         ),
-        // Tall enough to contain the whole "+" so its top half is tappable.
         child: SizedBox(
-          height: _pillHeight + _rise,
-          child: Stack(
-            clipBehavior: Clip.none,
+          height: _height,
+          child: Row(
             children: [
-              // the pill
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: 0,
-                height: _pillHeight,
+              // the pill with the 3 tabs
+              Expanded(
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                   decoration: BoxDecoration(
                     color: extra.navPill,
                     borderRadius: BorderRadius.circular(AppRadius.navPill),
-                    border: Border.all(color: extra.cardBorder, width: 1.2),
                     boxShadow: [
                       BoxShadow(
-                        color: scheme.primary.withValues(alpha: 0.16),
-                        blurRadius: 22,
-                        offset: const Offset(0, 4),
+                        color: const Color(0xFF8D5A2B).withValues(alpha: 0.14),
+                        blurRadius: 28,
+                        offset: const Offset(0, 10),
                       ),
                       BoxShadow(
                         color: Colors.black.withValues(alpha: 0.04),
-                        blurRadius: 6,
+                        blurRadius: 4,
                         offset: const Offset(0, 1),
                       ),
                     ],
                   ),
                   child: Row(
                     children: [
-                      _tab(0),
-                      _tab(1),
-                      const SizedBox(width: _plusTotal + 4), // gap for "+"
-                      _tab(2),
-                      _tab(3),
+                      for (var i = 0; i < _items.length; i++)
+                        Expanded(
+                          child: _NavItem(
+                            data: _items[i],
+                            isSelected: i == currentIndex,
+                            onTap: () => onTap(i),
+                          ),
+                        ),
                     ],
                   ),
                 ),
               ),
-
-              // the center "+"
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                child: Center(
-                  child: _PlusButton(
-                    size: _plusSize,
-                    ring: _plusRing,
-                    onTap: onAddTap,
-                  ),
-                ),
-              ),
+              const SizedBox(width: AppSpacing.md),
+              _PlusButton(size: _height, onTap: onAddTap),
             ],
           ),
         ),
-      ),
-    );
-  }
-
-  Widget _tab(int index) {
-    return Expanded(
-      child: _NavItem(
-        data: _items[index],
-        isSelected: index == currentIndex,
-        onTap: () => onTap(index),
       ),
     );
   }
@@ -147,7 +110,6 @@ class _NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final extra = context.appColors;
-
     final color = isSelected ? scheme.primary : extra.navInactive;
 
     return GestureDetector(
@@ -158,7 +120,7 @@ class _NavItem extends StatelessWidget {
         children: [
           Icon(
             isSelected ? data.selectedIcon : data.icon,
-            size: 23,
+            size: 24,
             color: color,
           ),
           const SizedBox(height: 3),
@@ -177,32 +139,26 @@ class _NavItem extends StatelessWidget {
 }
 
 class _PlusButton extends StatelessWidget {
-  const _PlusButton({
-    required this.size,
-    required this.ring,
-    required this.onTap,
-  });
+  const _PlusButton({required this.size, required this.onTap});
 
   final double size;
-  final double ring;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final extra = context.appColors;
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.all(ring),
+        width: size,
+        height: size,
+        padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: extra.navPill, // cream ring
+          color: scheme.primary.withValues(alpha: 0.16), // soft halo
         ),
         child: Container(
-          width: size,
-          height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             gradient: LinearGradient(
@@ -216,16 +172,12 @@ class _PlusButton extends StatelessWidget {
             boxShadow: [
               BoxShadow(
                 color: scheme.primary.withValues(alpha: 0.4),
-                blurRadius: 18,
-                offset: const Offset(0, 6),
+                blurRadius: 16,
+                offset: const Offset(0, 5),
               ),
             ],
           ),
-          child: Icon(
-            Icons.add_rounded,
-            size: 32,
-            color: scheme.onPrimary,
-          ),
+          child: Icon(Icons.add_rounded, size: 32, color: scheme.onPrimary),
         ),
       ),
     );

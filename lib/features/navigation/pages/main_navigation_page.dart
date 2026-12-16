@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../../alarms/pages/alarms_page.dart';
 import '../../progress/pages/progress_page.dart';
-import '../../badges/pages/badges_page.dart';
 import '../widgets/bottom_nav_bar.dart';
 import '../../settings/pages/settings_page.dart';
 
@@ -19,7 +18,6 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
   final List<Widget> _pages = const [
     AlarmsPage(),
     ProgressPage(),
-    BadgesPage(),
     SettingsPage(),
   ];
 
