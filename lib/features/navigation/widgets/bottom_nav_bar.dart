@@ -4,6 +4,7 @@ import '../../../core/constants/app_radius.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_extra_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
+import 'add_menu_button.dart';
 
 class _NavItemData {
   const _NavItemData(this.icon, this.selectedIcon, this.label);
@@ -18,12 +19,12 @@ class BottomNavBar extends StatelessWidget {
     super.key,
     required this.currentIndex,
     required this.onTap,
-    required this.onAddTap,
+    required this.addOptions,
   });
 
   final int currentIndex;
   final ValueChanged<int> onTap;
-  final VoidCallback onAddTap;
+  final List<AddMenuOption> addOptions;
 
   static const List<_NavItemData> _items = [
     _NavItemData(Icons.alarm_outlined, Icons.alarm_rounded, 'Alarms'),
@@ -86,7 +87,7 @@ class BottomNavBar extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.md),
-              _PlusButton(size: _height, onTap: onAddTap),
+              AddMenuButton(size: _height, options: addOptions),
             ],
           ),
         ),
@@ -133,52 +134,6 @@ class _NavItem extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _PlusButton extends StatelessWidget {
-  const _PlusButton({required this.size, required this.onTap});
-
-  final double size;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        width: size,
-        height: size,
-        padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: scheme.primary.withValues(alpha: 0.16), // soft halo
-        ),
-        child: Container(
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Color.lerp(scheme.primary, Colors.white, 0.18)!,
-                scheme.primary,
-              ],
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: scheme.primary.withValues(alpha: 0.4),
-                blurRadius: 16,
-                offset: const Offset(0, 5),
-              ),
-            ],
-          ),
-          child: Icon(Icons.add_rounded, size: 32, color: scheme.onPrimary),
-        ),
       ),
     );
   }

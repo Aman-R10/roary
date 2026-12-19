@@ -4,6 +4,7 @@ import '../../alarms/pages/alarms_page.dart';
 import '../../progress/pages/progress_page.dart';
 import '../widgets/bottom_nav_bar.dart';
 import '../../settings/pages/settings_page.dart';
+import '../widgets/add_menu_button.dart';
 
 class MainNavigationPage extends StatefulWidget {
   const MainNavigationPage({super.key});
@@ -15,6 +16,10 @@ class MainNavigationPage extends StatefulWidget {
 class _MainNavigationPageState extends State<MainNavigationPage> {
   int _currentIndex = 0;
 
+  void _soon(String text) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
   final List<Widget> _pages = const [
     AlarmsPage(),
     ProgressPage(),
@@ -25,10 +30,7 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true,
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _pages,
-      ),
+      body: IndexedStack(index: _currentIndex, children: _pages),
       bottomNavigationBar: BottomNavBar(
         currentIndex: _currentIndex,
         onTap: (index) {
@@ -36,11 +38,20 @@ class _MainNavigationPageState extends State<MainNavigationPage> {
             _currentIndex = index;
           });
         },
-        onAddTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Alarm creation coming soon!')),
-          );
-        },
+        addOptions: [
+          AddMenuOption(
+            icon: Icons.extension_rounded,
+            title: 'Alarm',
+            subtitle: 'Solve a puzzle to stop it',
+            onTap: () => _soon('Add alarm coming soon!'),
+          ),
+          AddMenuOption(
+            icon: Icons.timer_rounded,
+            title: 'Quick alarm',
+            subtitle: 'Ring in 5 to 60 minutes',
+            onTap: () => _soon('Quick alarm coming soon!'),
+          ),
+        ],
       ),
     );
   }
