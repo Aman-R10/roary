@@ -221,6 +221,49 @@ class AppTextStyles {
     weight: FontWeight.w500,
     height: 1.2,
   );
+  static final TextStyle wheelNumber = _display(
+    size: 32,
+    weight: FontWeight.w700,
+    height: 1.0,
+    letterSpacing: -0.5,
+  );
+  static final TextStyle wheelPeriod = _display(
+    size: 24,
+    weight: FontWeight.w600,
+    height: 1.0,
+  );
+  static final TextStyle saveLabel = _display(
+    size: 18,
+    weight: FontWeight.w600,
+    height: 1.1,
+  );
+  static final TextStyle segmentLabel = _body(
+    size: 15,
+    weight: FontWeight.w700,
+    height: 1.1,
+  );
+  static final TextStyle dayChip = _body(
+    size: 14,
+    weight: FontWeight.w700,
+    height: 1.0,
+  );
+  static final TextStyle quickValue = _display(
+    size: 56,
+    weight: FontWeight.w700,
+    height: 1.0,
+    letterSpacing: -1,
+  );
+  static final TextStyle quickButton = _body(
+    size: 17,
+    weight: FontWeight.w700,
+    height: 1.1,
+  );
+
+  static final TextStyle wheelItem = _display(
+    size: 22,
+    weight: FontWeight.w500,
+    height: 1.0,
+  );
 
   // ------------------------------------------
   // MATERIAL TEXT THEME (fallback for plain Text widgets)
