@@ -7,7 +7,7 @@ import '../widgets/time_wheel.dart';
 import '../widgets/alarm_type_switch.dart';
 import '../widgets/repeat_days_card.dart';
 import '../widgets/mission_card.dart';
-import '../widgets/alarm_extras_card.dart';
+import '../widgets/alarm_options_card.dart';
 
 class AddAlarmPage extends StatefulWidget {
   const AddAlarmPage({super.key});
@@ -18,7 +18,7 @@ class AddAlarmPage extends StatefulWidget {
       transitionDuration: const Duration(milliseconds: 320),
       reverseTransitionDuration: const Duration(milliseconds: 260),
       pageBuilder: (context, animation, secondaryAnimation) =>
-          const AddAlarmPage(),
+      const AddAlarmPage(),
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
         final curved = CurvedAnimation(
           parent: animation,
@@ -48,11 +48,11 @@ class _AddAlarmPageState extends State<AddAlarmPage> {
   bool _isScheduled = true;
   Set<int> _days = {1, 2, 3, 4, 5}; // Mon to Fri
   bool _vibration = true;
+  double _volume = 0.7;
+  bool _duringMission = true;
 
-  void _soundSoon() {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('Sound picker coming soon!')));
+  void _soon(String text) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
   void _missionSoon() {
@@ -121,15 +121,17 @@ class _AddAlarmPageState extends State<AddAlarmPage> {
               ),
             ),
 
-            // content
+            // 2. scrollable content
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.screenH,
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.screenH,
+                  0,
+                  AppSpacing.screenH,
+                  AppSpacing.xxl,
                 ),
                 child: Column(
                   children: [
-                    // 2. time wheel
                     TimeWheel(
                       initialHour: _hour,
                       initialMinute: _minute,
@@ -153,32 +155,77 @@ class _AddAlarmPageState extends State<AddAlarmPage> {
                       alignment: Alignment.topCenter,
                       child: _isScheduled
                           ? Padding(
-                              padding: const EdgeInsets.only(
-                                top: AppSpacing.lg,
-                              ),
-                              child: RepeatDaysCard(
-                                selectedDays: _days,
-                                onChanged: (d) => setState(() => _days = d),
-                              ),
-                            )
+                        padding: const EdgeInsets.only(
+                          top: AppSpacing.lg,
+                        ),
+                        child: RepeatDaysCard(
+                          selectedDays: _days,
+                          onChanged: (d) => setState(() => _days = d),
+                        ),
+                      )
                           : const SizedBox(width: double.infinity),
                     ),
                     const SizedBox(height: AppSpacing.lg),
                     MissionCard(onTap: _missionSoon),
                     const SizedBox(height: AppSpacing.lg),
-                    AlarmExtrasCard(
-                      soundName: 'Morning Birds',
-                      vibration: _vibration,
-                      onSoundTap: _soundSoon,
-                      onVibrationChanged: (v) => setState(() => _vibration = v),
+                    AlarmOptionsCard(
+                      rows: [
+                        AlarmOptionRow(
+                          icon: Icons.music_note_rounded,
+                          title: 'Sound',
+                          subtitle: 'Morning Roar',
+                          showChevron: true,
+                          onTap: () => _soon('Sound picker coming soon!'),
+                        ),
+                        AlarmOptionRow(
+                          icon: Icons.volume_up_rounded,
+                          title: 'Volume',
+                          body: VolumeSlider(
+                            value: _volume,
+                            onChanged: (v) => setState(() => _volume = v),
+                          ),
+                        ),
+                        AlarmOptionRow(
+                          icon: Icons.vibration_rounded,
+                          title: 'Vibration',
+                          subtitle: 'Vibrate when alarm rings',
+                          toggleValue: _vibration,
+                          onToggle: (v) => setState(() => _vibration = v),
+                        ),
+                        AlarmOptionRow(
+                          icon: Icons.notifications_active_rounded,
+                          title: 'Alarm during mission',
+                          subtitle: 'Keep ringing while solving',
+                          toggleValue: _duringMission,
+                          onToggle: (v) => setState(() => _duringMission = v),
+                        ),
+                      ],
                     ),
-                    const SizedBox(height: AppSpacing.xxl),
+                    const SizedBox(height: AppSpacing.lg),
+                    AlarmOptionsCard(
+                      rows: [
+                        AlarmOptionRow(
+                          icon: Icons.snooze_rounded,
+                          title: 'Snooze',
+                          subtitle: '5 min, 3 times',
+                          showChevron: true,
+                          onTap: () => _soon('Snooze settings coming soon!'),
+                        ),
+                        AlarmOptionRow(
+                          icon: Icons.verified_user_rounded,
+                          title: 'Wake-up Check',
+                          subtitle: 'Verify you are awake',
+                          showChevron: true,
+                          onTap: () => _soon('Wake-up check coming soon!'),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
               ),
             ),
 
-            // 4. pinned save button
+            // 3. pinned save button
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.screenH,
