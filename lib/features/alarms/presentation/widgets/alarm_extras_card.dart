@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_radius.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/theme/app_extra_colors.dart';
-import '../../../shared/widgets/glass_card.dart';
-import '../../settings/widgets/settings_row.dart';
+import '../../../../core/constants/app_radius.dart';
+import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/theme/app_extra_colors.dart';
+import '../../../../shared/widgets/glass_card.dart';
+import '../../../settings/widgets/settings_row.dart';
 
 class AlarmExtrasCard extends StatelessWidget {
   const AlarmExtrasCard({

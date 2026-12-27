@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../shared/widgets/cloud_background.dart';
-import '../models/alarm_item.dart';
+import '../../../../shared/widgets/cloud_background.dart';
+import '../../domain/alarm_item.dart';
 import '../widgets/alarm_card.dart';
 import '../widgets/alarm_header.dart';
 import '../widgets/alarm_section_header.dart';
 import '../widgets/next_alarm_hero.dart';
+import '../../domain/alarm.dart';
 
 class AlarmsPage extends StatefulWidget {
   const AlarmsPage({super.key});

@@ -1,5 +1,6 @@
-enum AlarmMode { math, pushUps, normal }
+import 'alarm.dart';
 
+/// Temporary dummy model. Deleted when the list uses real `Alarm`s.
 class AlarmItem {
   AlarmItem({
     required this.time,
@@ -9,9 +10,9 @@ class AlarmItem {
     required this.isEnabled,
   });
 
-  final String time; // "7:00"
-  final String period; // "AM"
-  final String repeatDays; // "Mon – Fri"
+  final String time;
+  final String period;
+  final String repeatDays;
   final AlarmMode mode;
   bool isEnabled;
 }

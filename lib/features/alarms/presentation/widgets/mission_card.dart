@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../core/constants/app_radius.dart';
-import '../../../core/constants/app_spacing.dart';
-import '../../../core/theme/app_extra_colors.dart';
-import '../../../core/theme/app_text_styles.dart';
-import '../../../shared/widgets/glass_card.dart';
+import '../../../../core/constants/app_radius.dart';
+import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/theme/app_extra_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../shared/widgets/glass_card.dart';
 
 /// Static row. Tapping it will open the mission screen later.
 class MissionCard extends StatelessWidget {

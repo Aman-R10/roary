@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../alarms/pages/alarms_page.dart';
+import '../../alarms/presentation/pages/alarms_page.dart';
 import '../../progress/pages/progress_page.dart';
 import '../widgets/bottom_nav_bar.dart';
 import '../../settings/pages/settings_page.dart';
 import '../widgets/add_menu_button.dart';
-import '../../alarms/pages/add_alarm_page.dart';
-import '../../alarms/widgets/quick_alarm_sheet.dart';
+import '../../alarms/presentation/pages/add_alarm_page.dart';
+import '../../alarms/presentation/widgets/quick_alarm_sheet.dart';
 
 class MainNavigationPage extends StatefulWidget {
   const MainNavigationPage({super.key});

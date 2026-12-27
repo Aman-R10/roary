@@ -4,7 +4,7 @@ import '../../../core/constants/app_radius.dart';
 import '../../../core/constants/app_spacing.dart';
 import '../../../core/theme/app_extra_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
-import '../../alarms/widgets/mascot_illustration.dart';
+import '../../alarms/presentation/widgets/mascot_illustration.dart';
 
 class StreakHeroCard extends StatelessWidget {
   const StreakHeroCard({

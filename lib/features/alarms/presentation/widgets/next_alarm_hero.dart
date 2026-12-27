@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/constants/app_spacing.dart';
-import '../../../shared/widgets/glass_card.dart';
+import '../../../../core/constants/app_spacing.dart';
+import '../../../../shared/widgets/glass_card.dart';
 import 'arc_countdown.dart';
 import 'mascot_illustration.dart';
 

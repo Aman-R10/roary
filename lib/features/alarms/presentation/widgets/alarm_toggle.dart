@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_extra_colors.dart';
+import '../../../../core/theme/app_extra_colors.dart';
 
 class AlarmToggle extends StatelessWidget {
   const AlarmToggle({
